@@ -2,16 +2,16 @@
 	"schemaVersion": 1,
 	"id": "hidearmormod",
 	"version": "${version}",
-	"name": "hidearmormod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Hide Armor Mod",
+	"description": "Simple Mod to toggle the visibility of your armor.",
 	"authors": [
-		"Me!"
+		"einfachyannik"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://einfachyannik.de/",
+		"sources": "https://github.com/einfachyannik/HideArmorMod"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/hidearmormod/icon.png",
 	"environment": "*",
 	"entrypoints": {

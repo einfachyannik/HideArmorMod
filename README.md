@@ -1,9 +1,22 @@
-# hidearmormod
+**Hide Armor Mod** is a simple and lightweight mod for Minecraft that lets you control the visibility of your armor.
 
-## Setup
+## Features
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+* Toggle the visibility of your armor using the default keybinding `H`.
 
-## License
+* You can also disable the toggling of specific armor parts through [Mod Menu](https://modrinth.com/mod/modmenu)
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+## Installation
+
+Simply drop the mod into your `mods` folder. 
+No other mods or additional setup (not even Fabric API!) are required.
+
+## Configuration
+
+**Hide Armor Mod** uses the popular configuration library [YACL](https://modrinth.com/mod/yacl) together with [Mod Menu](https://modrinth.com/mod/modmenu), allowing you to fully customize the mod’s appearance. You can also disable the toggling of specific parts and decide if you only want to hide your or everyones armor.
+
+## Future
+
+* Add more version support
+
+* Add compatibility for more loaders
