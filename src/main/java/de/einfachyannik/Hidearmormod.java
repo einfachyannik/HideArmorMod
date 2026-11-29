@@ -6,7 +6,7 @@ import de.einfachyannik.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -32,9 +32,9 @@ public class Hidearmormod implements ModInitializer {
 	}
 
 	private KeyMapping registerToggleArmorKeyBinding() {
-		return KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		return KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key.hidearmormod.toggle_armor",
-				InputConstants.Type.KEYBOARD,
+				InputConstants.Type.KEYSYM,
 				InputConstants.KEY_H,
 				KeyMapping.Category.register(id("general"))
 		));
@@ -57,9 +57,9 @@ public class Hidearmormod implements ModInitializer {
 
 		Component message = buildStatusMessage(config);
 		if (config.messageType == MessageType.ACTION_BAR) {
-			client.player.sendOverlayMessage(message);
+			client.player.displayClientMessage(message, true);
 		} else {
-			client.player.sendSystemMessage(message);
+			client.player.displayClientMessage(message, false);
 		}
 	}
 
