@@ -9,19 +9,28 @@
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/hidearmormod",
-		"sources": "https://github.com/einfachyannik/HideArmorMod"
+		"sources": "https://github.com/einfachyannik/HideArmorMod",
+		"issues": "https://github.com/einfachyannik/HideArmorMod/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/hidearmormod/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"main": [
 			"de.einfachyannik.Hidearmormod"
+		],
+		"modmenu": [
+			"de.einfachyannik.config.ModMenuAPIImpl"
 		]
 	},
 	"mixins": [
 		"hidearmormod.mixins.json"
 	],
+	"custom": {
+		"modmenu": {
+			"update_checker": true
+		}
+	},
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
