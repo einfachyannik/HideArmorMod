@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"de.einfachyannik.Hidearmormod"
+		],
+		"modmenu": [
+			"de.einfachyannik.config.ModMenuAPIImpl"
 		]
 	},
 	"mixins": [

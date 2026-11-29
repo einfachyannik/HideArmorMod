@@ -8,8 +8,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -22,9 +27,9 @@ public class HumanoidArmorLayerMixin {
 
     @Inject(method = "renderArmorPiece", at = @At("HEAD"), cancellable = true)
     private void onRenderArmor(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, ItemStack itemStack, EquipmentSlot slot, int lightCoords, HumanoidRenderState state, CallbackInfo ci){
-//        if (!ModConfig.HANDLER.instance().should_toggle_mobs && !(state.entityType.equals(EntityType.PLAYER))){
-//            return;
-//        }
+        if (!ModConfig.HANDLER.instance().should_toggle_mobs && !(state.entityType.equals(Minecraft.getInstance().player.getType()))){
+            return;
+        }
         if (!ModConfig.HANDLER.instance().hide_armor || !shouldCancelRender(slot, state)) {
             return;
         }
