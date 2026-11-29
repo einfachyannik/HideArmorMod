@@ -1,6 +1,6 @@
 package de.einfachyannik.ext;
 
-import net.minecraft.world.entity.Entity;
+import net.minecraft.entity.Entity;
 
 public interface AvatarRenderStateExt {
 

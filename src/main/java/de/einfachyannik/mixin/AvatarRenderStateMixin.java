@@ -1,11 +1,11 @@
 package de.einfachyannik.mixin;
 
 import de.einfachyannik.ext.AvatarRenderStateExt;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(AvatarRenderState.class)
+@Mixin(PlayerEntityRenderState.class)
 public class AvatarRenderStateMixin implements AvatarRenderStateExt {
     private Entity entity;
 
