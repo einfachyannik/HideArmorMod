@@ -5,6 +5,7 @@ import de.einfachyannik.config.ModConfig;
 import de.einfachyannik.config.VisibilityType;
 import de.einfachyannik.ext.AvatarRenderStateExt;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
@@ -27,29 +28,34 @@ public class HumanoidArmorLayerMixin {
 
     @Inject(method = "renderArmorPiece", at = @At("HEAD"), cancellable = true)
     private void onRenderArmor(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, ItemStack itemStack, EquipmentSlot slot, int lightCoords, HumanoidRenderState state, CallbackInfo ci){
-        if (!ModConfig.HANDLER.instance().should_toggle_mobs && !(state.entityType.equals(Minecraft.getInstance().player.getType()))){
-            return;
-        }
-        if (!ModConfig.HANDLER.instance().hide_armor || !shouldCancelRender(slot, state)) {
+        ModConfig config = ModConfig.HANDLER.instance();
+        if (!config.hide_armor) {
             return;
         }
 
-        ci.cancel();
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (!config.should_toggle_mobs && (player == null || !player.getType().equals(state.entityType))) {
+            return;
+        }
+
+        if (shouldCancelRender(config, player, slot, state)) {
+            ci.cancel();
+        }
     }
 
     @Unique
-    private boolean shouldCancelRender(EquipmentSlot slot, HumanoidRenderState bipedEntityRenderState) {
-        if (ModConfig.HANDLER.instance().type == VisibilityType.PLAYER) {
-            if (((AvatarRenderStateExt)bipedEntityRenderState).getPlayer() != Minecraft.getInstance().player) {
+    private boolean shouldCancelRender(ModConfig config, Player player, EquipmentSlot slot, HumanoidRenderState state) {
+        if (config.type == VisibilityType.PLAYER) {
+            if (player == null || ((AvatarRenderStateExt) state).getPlayer() != player) {
                 return false;
             }
         }
 
         return switch (slot) {
-            case HEAD -> ModConfig.HANDLER.instance().toggle_helmet;
-            case CHEST -> ModConfig.HANDLER.instance().toggle_chestplate;
-            case LEGS -> ModConfig.HANDLER.instance().toggle_leggings;
-            case FEET -> ModConfig.HANDLER.instance().toggle_boots;
+            case HEAD -> config.toggle_helmet;
+            case CHEST -> config.toggle_chestplate;
+            case LEGS -> config.toggle_leggings;
+            case FEET -> config.toggle_boots;
             default -> false;
         };
     }

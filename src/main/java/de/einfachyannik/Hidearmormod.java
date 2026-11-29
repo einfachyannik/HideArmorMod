@@ -8,54 +8,78 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class Hidearmormod implements ModInitializer {
-	public static final String MOD_ID = "hidearmormod";
+	public static final String MOD_ID = "HideArmorMod";
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	private static KeyMapping hideArmorKeyBinding;
+	private static KeyMapping toggleArmorKeyBinding;
 
 	@Override
 	public void onInitialize() {
 		LOGGER.info("The Rabbit was always right");
 
-		hideArmorKeyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		toggleArmorKeyBinding = registerToggleArmorKeyBinding();
+		ClientTickEvents.END_CLIENT_TICK.register(this::onEndClientTick);
+	}
+
+	private KeyMapping registerToggleArmorKeyBinding() {
+		return KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.hidearmormod.toggle_armor",
 				InputConstants.Type.KEYBOARD,
 				InputConstants.KEY_H,
 				KeyMapping.Category.register(id("general"))
 		));
+	}
 
-		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			while (hideArmorKeyBinding.consumeClick()) {
-				ModConfig.HANDLER.instance().hide_armor = !ModConfig.HANDLER.instance().hide_armor;
-				ModConfig.HANDLER.save();
-				if (ModConfig.HANDLER.instance().show_message){
-					if (ModConfig.HANDLER.instance().colored_message){
-						if (ModConfig.HANDLER.instance().messageType == MessageType.ACTION_BAR) {
-							client.player.sendOverlayMessage(Component.literal(ModConfig.HANDLER.instance().prefix).append(": ").withColor(ModConfig.HANDLER.instance().color_prefix.getRGB()).append(Component.literal(ModConfig.HANDLER.instance().hide_armor ? ModConfig.HANDLER.instance().hidden : ModConfig.HANDLER.instance().visible).withColor(ModConfig.HANDLER.instance().hide_armor ? ModConfig.HANDLER.instance().color_hidden.getRGB() : ModConfig.HANDLER.instance().color_visible.getRGB())));
-						}else {
-							client.player.sendSystemMessage(Component.literal(ModConfig.HANDLER.instance().prefix).append(": ").withColor(ModConfig.HANDLER.instance().color_prefix.getRGB()).append(Component.literal(ModConfig.HANDLER.instance().hide_armor ? ModConfig.HANDLER.instance().hidden : ModConfig.HANDLER.instance().visible).withColor(ModConfig.HANDLER.instance().hide_armor ? ModConfig.HANDLER.instance().color_hidden.getRGB() : ModConfig.HANDLER.instance().color_visible.getRGB())));
-						}
-					}else {
-						if (ModConfig.HANDLER.instance().messageType == MessageType.ACTION_BAR) {
-							client.player.sendOverlayMessage(Component.literal(ModConfig.HANDLER.instance().prefix).append(": ").append(Component.literal(ModConfig.HANDLER.instance().hide_armor ? ModConfig.HANDLER.instance().hidden : ModConfig.HANDLER.instance().visible)));
-						}else {
-							client.player.sendSystemMessage(Component.literal(ModConfig.HANDLER.instance().prefix).append(": ").append(Component.literal(ModConfig.HANDLER.instance().hide_armor ? ModConfig.HANDLER.instance().hidden : ModConfig.HANDLER.instance().visible)));
-						}
-					}
-				}
-			}
-		});
+	private void onEndClientTick(Minecraft client) {
+		while (toggleArmorKeyBinding.consumeClick()) {
+			toggleArmorVisibility(client);
+		}
+	}
+
+	private void toggleArmorVisibility(Minecraft client) {
+		ModConfig config = ModConfig.HANDLER.instance();
+		config.hide_armor = !config.hide_armor;
+		ModConfig.HANDLER.save();
+
+		if (!config.show_message || client.player == null) {
+			return;
+		}
+
+		Component message = buildStatusMessage(config);
+		if (config.messageType == MessageType.ACTION_BAR) {
+			client.player.sendOverlayMessage(message);
+		} else {
+			client.player.sendSystemMessage(message);
+		}
+	}
+
+	private Component buildStatusMessage(ModConfig config) {
+		boolean hidden = config.hide_armor;
+		String statusText = hidden ? config.hidden : config.visible;
+
+		MutableComponent prefix = Component.literal(config.prefix).append(": ");
+		MutableComponent status = Component.literal(statusText);
+
+		if (config.colored_message) {
+			int statusColor = (hidden ? config.color_hidden : config.color_visible).getRGB();
+			prefix = prefix.withColor(config.color_prefix.getRGB());
+			status = status.withColor(statusColor);
+		}
+
+		return prefix.append(status);
 	}
 
 	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+		return Identifier.fromNamespaceAndPath(MOD_ID.toLowerCase(), path);
 	}
 }

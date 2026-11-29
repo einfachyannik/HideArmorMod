@@ -9,11 +9,12 @@
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/hidearmormod",
-		"sources": "https://github.com/einfachyannik/HideArmorMod"
+		"sources": "https://github.com/einfachyannik/HideArmorMod",
+		"issues": "https://github.com/einfachyannik/HideArmorMod/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/hidearmormod/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"main": [
 			"de.einfachyannik.Hidearmormod"
