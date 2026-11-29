@@ -34,7 +34,7 @@ public class Hidearmormod implements ModInitializer {
 	private KeyMapping registerToggleArmorKeyBinding() {
 		return KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.hidearmormod.toggle_armor",
-				InputConstants.Type.KEYBOARD,
+				InputConstants.Type.KEYSYM,
 				InputConstants.KEY_H,
 				KeyMapping.Category.register(id("general"))
 		));
