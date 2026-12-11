@@ -27,6 +27,8 @@ public class Hidearmormod implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("The Rabbit was always right");
 
+		ModConfig.HANDLER.load();
+
 		toggleArmorKeyBinding = registerToggleArmorKeyBinding();
 		ClientTickEvents.END_CLIENT_TICK.register(this::onEndClientTick);
 	}
